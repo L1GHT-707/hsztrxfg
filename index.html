@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Segoe UI, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+text-align:center;
+position:relative;
+}
+
+/* CARD */
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+padding:50px;
+border-radius:25px;
+max-width:600px;
+width:90%;
+border:3px solid transparent;
+box-shadow:0 0 25px #ff4f81,0 0 50px #fffacd;
+z-index:2;
+position:relative;
+}
+
+h1{
+font-size:3em;
+color:#fffacd;
+text-shadow:3px 3px 15px #ff4f81;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+background:white;
+color:#ff4f81;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ffb6c1;
+color:white;
+}
+
+input{
+padding:12px;
+border-radius:15px;
+border:none;
+margin-top:15px;
+font-size:16px;
+width:80%;
+text-align:center;
+outline:none;
+}
+
+/* PHASE 3 */
+
+.phase3-boxes{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+grid-template-rows:1fr 1fr;
+width:100%;
+height:100vh;
+gap:20px;
+padding:20px;
+box-sizing:border-box;
+}
+
+.phase3-box{
+background:rgba(255,255,255,0.2);
+border-radius:15px;
+width:100%;
+height:100%;
+cursor:pointer;
+user-select:none;
+color:transparent;
+font-weight:bold;
+font-size:24px;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:all 0.3s ease;
+padding:20px;
+text-align:center;
+}
+
+.phase3-box.revealed{
+color:white;
+background:rgba(255,255,255,0.3);
+}
+
+#phase3.card{
+width:100vw !important;
+max-width:100vw !important;
+margin:0 auto;
+left:0;
+right:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PHASE 1 -->
+
+<div id="phase1" class="card">
+
+<h1>HAPPY BIRTHDAY TO THE PRETTIEST GIRL IN THE WORLD</h1>
+
+<p><strong>PASSWORD: MS. AVLINA EVANTHIKAS BIRTHDATE (DD/MM/YY)</strong></p>
+
+<input type="text" id="passwordInput">
+
+<br>
+
+<button onclick="checkPassword()">Unlock 🎁</button>
+
+<p id="wrong" style="color:#ffcccc;"></p>
+
+</div>
+
+<!-- PHASE 2 -->
+
+<div class="card" id="phase2" style="display:none">
+
+<p>Gallery Phase</p>
+
+<button onclick="nextPhase(2)">Next 🎂</button>
+
+</div>
+
+<!-- PHASE 3 -->
+
+<div class="card" id="phase3" style="display:none; padding:0; border-radius:0; height:100vh;">
+
+<div class="phase3-boxes">
+
+<div class="phase3-box" onclick="revealBox(this,'Many many happy returns of the day to you maccha. May god bless u with all your wishes. Don’t forget that I am still your elder, so make sure to give me that respect okayy. HAVE AN AMAZING DAY AND HAVE LOADS OF FUN ON THIS BLESSED DAY.')"></div>
+
+<div class="phase3-box" onclick="revealBox(this,'Surprise! 🎉')"></div>
+<div class="phase3-box" onclick="revealBox(this,'Surprise! 🎉')"></div>
+<div class="phase3-box" onclick="revealBox(this,'Surprise! 🎉')"></div>
+<div class="phase3-box" onclick="revealBox(this,'Surprise! 🎉')"></div>
+<div class="phase3-box" onclick="revealBox(this,'Surprise! 🎉')"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD CHECK */
+
+function checkPassword(){
+
+let password=document.getElementById("passwordInput").value;
+
+if(password==="13/3/2008"){
+document.getElementById("phase1").style.display="none";
+document.getElementById("phase2").style.display="block";
+}else{
+document.getElementById("wrong").innerText="Wrong password!";
+}
+
+}
+
+/* PHASE SWITCH */
+
+function nextPhase(current){
+
+document.getElementById("phase"+current).style.display="none";
+document.getElementById("phase"+(current+1)).style.display="block";
+
+}
+
+/* PHASE 3 BOX REVEAL */
+
+function revealBox(box,message){
+box.classList.add("revealed");
+box.innerText=message;
+}
+
+</script>
+
+</body>
+</html>
